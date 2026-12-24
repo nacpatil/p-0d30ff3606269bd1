@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Private page</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171a);--ink:light-dark(#15191d,#e8ebee);--mut:light-dark(#59626b,#a4adb6);--line:light-dark(#d5dadf,#353c43);--soft:light-dark(#f1f3f5,#1e2327);--s:#e0592a;--t:#2277d8;--m:#12936f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:2;background:#111518;color:#fff;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding:4px max(4vw,16px)}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{color:#c3cad1;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a.on{color:#fff;border-color:var(--s)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 48px}footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:20px max(4vw,16px)}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:8px 0 16px;text-wrap:balance;max-width:24em}h2{font-size:24px;line-height:1.2;margin:40px 0 10px}h3{font-size:18px;margin:26px 0 6px}
+.draft{background:var(--soft);padding:8px 12px;font-size:14px;margin:0 0 18px}.cap,figcaption{color:var(--mut);font-size:14px;margin:4px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}figure{margin:0}figure img{display:block;width:100%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px;border-top:1px solid var(--line)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;border-top:1px solid var(--line);margin-top:28px}
+.two h2{margin-top:24px}.three h3{margin-top:20px}li{margin:6px 0}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:12px 0;font-size:15px}.b span{grid-column:1/3}.b i{background:var(--soft);height:14px;align-self:center}.b u{display:block;height:100%}.s{background:var(--s)}.t{background:var(--t)}.m{background:var(--m)}
+.btn,button{display:inline-block;font:inherit;padding:10px 16px;margin:4px 6px 4px 0;background:var(--ink);color:var(--bg);border:1px solid var(--ink);text-decoration:none;cursor:pointer}button{background:none;color:var(--ink)}:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+article{max-width:980px}article>p,article>ul,article>ol{max-width:76ch}.fig{display:block;max-width:100%;height:auto;margin:18px 0 6px;background:#fff}
+.scroll{overflow-x:auto;margin:12px 0 18px}table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}td p,th p{margin:0}
+.toc{margin:0 0 20px}.toc summary{cursor:pointer;padding:8px 0;font-weight:600}.toc a{display:block;color:inherit;padding:5px 0}
+@media(max-width:860px){.hero,.three,.two{grid-template-columns:minmax(0,1fr);gap:16px}.three>div+div{border-top:1px solid var(--line)}}
+#msg{max-width:34em;margin:18vh auto;padding:0 16px}</style></head><body><p id="msg">Opening...</p><script>
+{const $=s=>document.querySelector(s),msg=t=>{document.body.innerHTML='<p id="msg"></p>';$("#msg").textContent=t};
+const raw=location.hash.slice(1);
+const open=async f=>{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(raw.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);
+const r=await fetch(f);if(!r.ok)throw Error("load");const d=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12),additionalData:new TextEncoder().encode(f)},k,d.slice(12))};
+const tab=t=>{for(const s of document.querySelectorAll("main>section"))s.hidden=s.id!==t;for(const a of document.querySelectorAll("nav a"))a.classList.toggle("on",a.dataset.tab===t);scrollTo(0,0)};
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-tab],[data-go],#dl");if(!a)return;e.preventDefault();
+if(a.dataset.tab)tab(a.dataset.tab);else if(a.dataset.go)document.getElementById(a.dataset.go).scrollIntoView();
+else{const o=a.textContent;a.disabled=true;a.textContent="Preparing...";try{const b=await open("b.bin"),l=document.createElement("a");l.href=URL.createObjectURL(new Blob([b],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));l.download=a.dataset.f;l.click();a.textContent=o}catch(x){a.textContent="Download failed. Try again."}a.disabled=false}});
+if(!raw)msg("This link is incomplete. Ask the sender for the full link, including everything after the # sign.");
+else open("a.bin").then(b=>{document.body.innerHTML=new TextDecoder().decode(b);document.title=$(".bar strong").textContent}).catch(()=>msg("This page could not be opened. Check that you have the full link, then reload."));
+addEventListener("hashchange",()=>location.reload())}
+</script></body></html>
